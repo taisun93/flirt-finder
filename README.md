@@ -40,7 +40,8 @@ Then open http://localhost:10000 (serves both UI and API).
    - **Start command:** `npm start`
    - **Node version:** 18 or higher (set in Render or in `engines` in `package.json`).
 3. Add environment variable:
-   - `TOGETHER_API_KEY` – your [Together AI](https://together.ai) API key (used for the LLM).
+   - `OPENAI_API_KEY` – your [OpenAI](https://platform.openai.com/api-keys) API key (used for the LLM).
+   - Optional: `OPENAI_MODEL` – model name (default: `gpt-4o-mini`; e.g. `gpt-4o` for stronger analysis).
 4. Deploy. The app will be served at the Render URL (same origin for API and frontend).
 
 ## Project layout

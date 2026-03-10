@@ -1,5 +1,5 @@
 # Render Blueprint – single web service (API + frontend)
-# Set TOGETHER_API_KEY in Render dashboard (Environment) for the LLM.
+# Set OPENAI_API_KEY in Render dashboard (Environment) for the LLM.
 services:
   - type: web
     name: flirt-finder
@@ -9,5 +9,6 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
-      - key: TOGETHER_API_KEY
+      - key: OPENAI_API_KEY
         sync: false  # Set in Render dashboard
+      # Optional: OPENAI_MODEL (default: gpt-4o-mini)

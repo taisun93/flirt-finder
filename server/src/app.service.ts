@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import * as fs from 'fs';
 import * as cheerio from 'cheerio';
-import Together from 'together-ai';
+import OpenAI from 'openai';
 
 import * as path from 'path';
 
@@ -46,18 +46,17 @@ export class AppService {
   }
 
   async callApi(payload: string) {
-    const together = new Together();
+    const openai = new OpenAI();
 
     let opener = '';
 
     // Read the opener text
-    // const opener = fs.readFileSync('opener.txt', 'utf8').trim();
     const openerPath = path.resolve(__dirname, '../config/opener.txt');
 
     try {
       opener = fs.readFileSync(openerPath, 'utf8').trim();
     } catch (error) {
-      console.error(`Error reading opener.txt: ${error.message}`);
+      console.error(`Error reading opener.txt: ${(error as Error).message}`);
     }
 
     // Load the chat log
@@ -65,12 +64,11 @@ export class AppService {
 
     // Combine opener and chat log
     const prompt = `${opener}\n\n${chatLog}`;
-    // const llmModel = "deepseek-ai/DeepSeek-R1"
-    const llmModel = "meta-llama/Llama-3.3-70B-Instruct-Turbo"
+    const llmModel = process.env.OPENAI_MODEL || 'gpt-4o-mini';
 
-    const response = await together.chat.completions.create({
-      messages: [{ role: 'user', content: prompt }],
+    const response = await openai.chat.completions.create({
       model: llmModel,
+      messages: [{ role: 'user', content: prompt }],
     });
 
     const output =
