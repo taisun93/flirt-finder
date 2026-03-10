@@ -4,7 +4,7 @@
   "private": true,
   "description": "Flirt Finder – upload a chat export, get AI flirting analysis",
   "scripts": {
-    "install:all": "npm install && cd client && npm install && cd ../server && npm install",
+    "install:all": "npm install && cd client && npm install --include=dev && cd ../server && npm install --include=dev",
     "build": "npm run build:client && npm run build:server && node scripts/copy-client.js",
     "build:client": "cd client && npm run build",
     "build:server": "cd server && npm run build",
