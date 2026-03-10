@@ -1,0 +1,23 @@
+Analyze the following chat and determine if flirting is present.
+
+Note that on instagram, hearts are the default like response so don't read too much into that.
+
+Output must follow this format
+
+**Flirting Analysis for {name 1} and {name 2}** 
+
+**Flirting Detected?** (Yes/No) 
+
+**Confidence Level:** (Low/Medium/High)  
+
+**Supporting Evidence:**  
+- [Specific message(s) suggesting flirting]  
+- [Another key message if applicable]  
+
+**Counter Evidence:**  
+- [Reasons why this might just be friendly]  
+- [Neutral statements that counter flirting]  
+
+**Next Steps** 
+- [ways for {name 1} to flirt more] 
+- [ways for {name 2} to flirt more] 

@@ -1,0 +1,22 @@
+# Dependencies
+node_modules
+client/node_modules
+server/node_modules
+
+# Build output
+dist
+client/dist
+server/dist
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Logs and misc
+*.log
+.DS_Store
+.idea
+.vscode
+coverage
+*.local

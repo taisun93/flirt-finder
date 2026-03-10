@@ -1,0 +1,13 @@
+# Render Blueprint – single web service (API + frontend)
+# Set TOGETHER_API_KEY in Render dashboard (Environment) for the LLM.
+services:
+  - type: web
+    name: flirt-finder
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TOGETHER_API_KEY
+        sync: false  # Set in Render dashboard
