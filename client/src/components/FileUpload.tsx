@@ -5,7 +5,7 @@ function FileUpload() {
   const [responseMessage, setResponseMessage] = useState<string | null>("This is all just for fun. \
     Don't tank your social life because of this. \n\n Download your instagram info at\
      https://accountscenter.instagram.com/info_and_permissions/dyi/?entry_point=deeplink_screen \n \n \
-     Currently the app just supports the .html files ");
+     Supports .html and .json chat exports (e.g. Messenger or Instagram). ");
 
   const handleFileChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     if (event.target.files && event.target.files.length > 0) {
